@@ -9,51 +9,65 @@ package sportgest;
  * @author usumaniana
  */
 public class instalacion {
+    // Datos de la instalacion
     private String nombre;
     private String tipo;
     private double precioHora;
     private boolean disponible;
-
+    
+    // Mostramos los datos de la instalacion
     public void mostrarInformacion(){
         System.out.println("nombre: " + nombre);
         System.out.println("tipo: " + tipo);
         System.out.println("Precio por hora: " + precioHora);
         System.out.println("Disponibilidad: " + disponible);
     }
+    // Devolvemos el precio calculado
     public double calcularPrecio(int horas) {
         return precioHora * horas;
     }
+    // Una variable double para tener el IVA
     private static final double IVA = 0.21;
-    
+    // Una variable int para saber el numero de instalaciones que tenemos
     private static int numeroInstalaciones = 0;
+    /* Un contructor para que cada vez que se cree una nueva instalacion
+       se sume uno a la variable de numeroInstalaciones
+    */
     public instalacion(){
         numeroInstalaciones++;
     }
+    /* Un metodo Getter que nos devuelve el numero de instlaciones que tenemos*/
     public static int getNumeroInstalaciones() {
         return numeroInstalaciones;
     }
-
+    /* Un metodo Getter para que nos devuelva el nombre de alguna instalacion */
     public String getNombre() {
         return nombre;
     }
+    /* Un metodo Getter para que nos devuelva el tipo de alguna instalacion */
     public String getTipo(){
         return tipo;
     }
+    /* Un metodo Getter para que nos devuelva el precio de alguna instalacion */
     public double getPrecioHora(){
         return precioHora;
     }
+    /* Un metodo Getter para que nos devuelva la disponibilidad de alguna instalacion */
     public boolean getDisponible(){
         return disponible;
     }
-    
+    /* Un metodo Setter para poner o cambiarle el nombre a alguna instalacion */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+    /* Un metodo Setter para poner o cambiarle el precio a alguna instalacion 
+       Con un if que no nos deje poner negativo
+    */
     public void setPrecio(double nuevoPrecio){
         if (nuevoPrecio <= 0) {
             System.out.println("No se puede aplicar el nuevo precio");
         } else {
-            precioHora = nuevoPrecio;
+            this.precioHora = nuevoPrecio;
         }
     }
     public void setTipo(String tipo){
