@@ -4,6 +4,7 @@
  */
 package sportgest;
 import sportgest.instalacion;
+import sportgest.reserva;
 /**
  *
  * @author usumaniana
@@ -15,14 +16,30 @@ public class SportGest {
      */
     public static void main(String[] args) {
         instalacion pista1 = new instalacion();
-        pista1.nombre = "Pista de padel";
-        pista1.tipo = "Padel";
-        pista1.precioHora = 12;
-        pista1.disponible = true;
+        pista1.setNombre("Pista 1");
+        pista1.setTipo("Padel");
+        pista1.setPrecio(12);
+        pista1.setDisponible(true);
         
         pista1.mostrarInformacion();
-        pista1.cambiarDisponibilidad();
+        pista1.setDisponible(false);
         System.out.println(pista1.calcularPrecio(2) + " euros");
+        
+        pista1.setPrecio(15);
+        
+        instalacion pista2 = new instalacion();
+        pista2.setNombre("Pista 2");
+        pista2.setTipo("Padel");
+        pista2.setPrecio(14);
+        pista2.setDisponible(true);
+        
+        pista2.mostrarInformacion();
+        
+        System.out.println(instalacion.getNumeroInstalaciones() + " instalaciones");
+        
+        instalacion pista3 = new instalacion(pista1);
+        
+        pista3.mostrarInformacion();
     }
     
 }
