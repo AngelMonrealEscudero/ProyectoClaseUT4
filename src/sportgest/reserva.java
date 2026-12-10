@@ -4,7 +4,10 @@
  */
 package sportgest;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 /**
  *
  * @author usumaniana
@@ -76,6 +79,30 @@ public class reserva {
         
         return descripcion.toString(); 
     }
+    public String getFechaFormato(){
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return fecha.format(formato);
+    }
+    
+    public String getHoraFormato(){
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("hh:mm");
+        return horaInicio.format(formato);
+    }
+    public LocalTime calcularHoraFin(){
+        return horaInicio.plusHours(duracion);
+    }
+    public boolean comprobarFecha(LocalDate fechaIntroducida){
+        return fechaIntroducida.isAfter(fecha);
+    }
+    public long calcularDiasReserva(LocalDate fechaIntroducida){
+        return ChronoUnit.DAYS.between(fechaIntroducida, fecha);
+    }
+    
+    public int getDuracionMinutos(){
+        return duracion * 60;
+    }
+    
+    
     
     
 }

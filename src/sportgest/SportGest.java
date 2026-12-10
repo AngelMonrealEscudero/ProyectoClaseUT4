@@ -79,6 +79,18 @@ public class SportGest {
         System.out.println(reserva1.generarDescipcion());
         System.out.println("= RESERVA 2 =");
         System.out.println(reserva2.generarDescipcion());
+        
+        System.out.println(reserva1.getFechaFormato());
+        System.out.println(reserva1.getHoraFormato());
+        
+        if (!reserva1.comprobarFecha(LocalDate.of(2026, 12, 16))) {
+            System.out.println("La fecha no ha pasado");
+        } else {
+            System.out.println("La fecha si ha pasado");
+        }
+        System.out.println(reserva1.calcularDiasReserva(LocalDate.of(2026, 12, 13)) + " dias que quedan");
+        
+        System.out.println(reserva1.getDuracionMinutos() + " minutos dura la reserva");
     }
     
 }
