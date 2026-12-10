@@ -13,29 +13,29 @@ public class reserva {
     // Datos de la reserva
     private String codigo;
     private String nombreCliente;
-    private instalacion Instalacion;
+    private Instalacion instalacion;
     private LocalDate fecha;
     private LocalTime horaInicio;
     private int duracion;
     
     // Creamos una reserva con todos sus datos
-    public reserva(String codigo, String nombreCliente, instalacion Instalacion, LocalDate fecha, LocalTime horaInicio, int duracion) {
+    public reserva(String codigo, String nombreCliente, Instalacion Instalacion, LocalDate fecha, LocalTime horaInicio, int duracion) {
         this.codigo = codigo;
         this.nombreCliente = nombreCliente;
-        this.Instalacion = Instalacion;
+        this.instalacion = Instalacion;
         this.fecha = fecha;
         this.horaInicio = horaInicio;
         this.duracion = duracion;
     }
     // Calculamos el precio de la reserva
     public double calcularPrecio() {
-        return Instalacion.calcularPrecio(duracion);
+        return instalacion.calcularPrecio(duracion);
     }
     // Mostramos la informacion que tiene nuestra reserva
     public void mostrarInformacion(){
         System.out.println("Codigo: " + codigo);
         System.out.println("Nombre del cliente: " + nombreCliente);
-        System.out.println("Instalacion: " + Instalacion.getNombre());
+        System.out.println("Instalacion: " + instalacion.getNombre());
         System.out.println("fecha: " + fecha);
         System.out.println("Hora de inicio: " + horaInicio);
         System.out.println("Hora de fin: " + getHoraFin());
@@ -49,15 +49,33 @@ public class reserva {
     }
     
     // Creamos reserva pero sin hora de inicio
-    public reserva(String codigo, String nombreCliente, instalacion Instalacion, LocalDate fecha, int duracion) {
+    public reserva(String codigo, String nombreCliente, Instalacion Instalacion, LocalDate fecha, int duracion) {
         this.codigo = codigo;
         this.nombreCliente = nombreCliente;
-        this.Instalacion = Instalacion;
+        this.instalacion = Instalacion;
         this.fecha = fecha;
         this.horaInicio = LocalTime.of(9, 0);
         this.duracion = duracion;
     }
+    // Este metodo comprueba si la cadena de texto que hemos puesto esta en la reserva.
+    public boolean buscarCliente(String texto){
+        return nombreCliente.contains(texto);
+    }
     
+    public String getNombreClienteMayusculas(){
+        return nombreCliente.toUpperCase();
+    }
+    public String generarDescipcion(){
+        StringBuilder descripcion = new StringBuilder();
+        descripcion.append("Reserva: " + codigo);
+        descripcion.append("\nCliente: " + nombreCliente);
+        descripcion.append("\nReserva: " + instalacion.getNombre() + " (" + instalacion.getTipo() +")");
+        descripcion.append("\nFecha: " + fecha);
+        descripcion.append("\nFecha: " + horaInicio + " - " + getHoraFin());
+        descripcion.append("\nPrecio: " + calcularPrecio());
+        
+        return descripcion.toString(); 
+    }
     
     
 }

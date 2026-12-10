@@ -15,7 +15,7 @@ public class SportGest {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        instalacion pista1 = new instalacion();
+        Instalacion pista1 = new Instalacion();
         pista1.setNombre("Pista 1");
         pista1.setTipo("Padel");
         pista1.setPrecio(12);
@@ -29,7 +29,7 @@ public class SportGest {
         pista1.setPrecio(15);
         
         System.out.println("== PISTA 2 ==");
-        instalacion pista2 = new instalacion();
+        Instalacion pista2 = new Instalacion();
         pista2.setNombre("Pista 2");
         pista2.setTipo("Padel");
         pista2.setPrecio(14);
@@ -39,16 +39,16 @@ public class SportGest {
         
         
         System.out.println("== PISTA 3 ==");
-        instalacion pista3 = new instalacion(pista1);
+        Instalacion pista3 = new Instalacion(pista1);
         pista3.mostrarInformacion();
         System.out.println(pista3.calcularPrecio(2) + " euros \n");
         
-        System.out.println(instalacion.getNumeroInstalaciones() + " instalaciones \n");
+        System.out.println(Instalacion.getNumeroInstalaciones() + " instalaciones \n");
         
         System.out.println("=== RESERVAS ===");
         System.out.println("== RESERVA 1 ==");
         reserva reserva1 = new reserva(
-                "001",
+                "R001",
                 "Angel",
                 pista1,
                 LocalDate.of(2026,12,16),
@@ -59,7 +59,7 @@ public class SportGest {
         
         System.out.println("\n== RESERVA 2 ==");
         reserva reserva2 = new reserva(
-                "002",
+                "R002",
                 "Marcos",
                 pista2,
                 LocalDate.of(2026,12,13),
@@ -67,6 +67,18 @@ public class SportGest {
                 2
         );
         reserva2.mostrarInformacion();
+        
+        System.out.println(reserva1.buscarCliente("Angel"));
+        System.out.println(reserva2.buscarCliente("federico"));
+        
+        System.out.println(reserva1.getNombreClienteMayusculas());
+        System.out.println(reserva2.getNombreClienteMayusculas());
+        
+        System.out.println("== DESCRIPCION ==");
+        System.out.println("= RESERVA 1 =");
+        System.out.println(reserva1.generarDescipcion());
+        System.out.println("= RESERVA 2 =");
+        System.out.println(reserva2.generarDescipcion());
     }
     
 }

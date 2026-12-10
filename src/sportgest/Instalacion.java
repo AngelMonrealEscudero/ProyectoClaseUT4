@@ -8,7 +8,7 @@ package sportgest;
  *
  * @author usumaniana
  */
-public class instalacion {
+public class Instalacion {
     // Datos de la instalacion
     private String nombre;
     private String tipo;
@@ -26,6 +26,9 @@ public class instalacion {
     public double calcularPrecio(int horas) {
         return precioHora * horas;
     }
+    public boolean cambiarDisponibilidad(boolean disponible){
+        return this.disponible = disponible;
+    }
     // Una variable double para tener el IVA
     private static final double IVA = 0.21;
     // Una variable int para saber el numero de instalaciones que tenemos
@@ -33,7 +36,7 @@ public class instalacion {
     /* Un contructor para que cada vez que se cree una nueva instalacion
        se sume uno a la variable de numeroInstalaciones
     */
-    public instalacion(){
+    public Instalacion(){
         numeroInstalaciones++;
     }
     /* Un metodo Getter que nos devuelve el numero de instlaciones que tenemos*/
@@ -77,7 +80,7 @@ public class instalacion {
         this.disponible = disponible;
     }
 
-    public instalacion(String nombre, String tipo, double precioHora) {
+    public Instalacion(String nombre, String tipo, double precioHora) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.precioHora = precioHora;
@@ -85,14 +88,14 @@ public class instalacion {
         numeroInstalaciones++;
     }
 
-    public instalacion(String nombre, String tipo, double precioHora, boolean disponible) {
+    public Instalacion(String nombre, String tipo, double precioHora, boolean disponible) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.precioHora = precioHora;
         this.disponible = disponible;
         numeroInstalaciones++;
     }
-    public instalacion(instalacion otra) {
+    public Instalacion(Instalacion otra) {
         this.nombre = otra.nombre;
         this.tipo = otra.tipo;
         this.precioHora = otra.precioHora;
