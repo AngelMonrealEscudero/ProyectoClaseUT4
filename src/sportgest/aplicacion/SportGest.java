@@ -9,6 +9,7 @@ import java.time.Month;
 import sportgest.modelo.Instalacion;
 import sportgest.modelo.reserva;
 import sportgest.modelo.reservaSocio;
+import sportgest.utilidades.informeReservas;
 import sportgest.utilidades.utilidadesFecha;
 /**
  *
@@ -121,6 +122,10 @@ public class SportGest {
         
         System.out.println("== Fecha con formato ==");
         System.out.println(utilidadesFecha.getFechaFormato(LocalDate.of(2026, 12, 14)));
+        
+        System.out.println("=== INFORMES ===");
+        System.out.println(informeReservas.generarInforme(reserva1,reserva2));
+        
     }
     
 }
