@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package sportgest;
+package sportgest.modelo;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -102,7 +102,18 @@ public class reserva {
         return duracion * 60;
     }
     
+    public LocalDateTime getFechaHoraInicio(){
+        return LocalDateTime.of(fecha, horaInicio);
+    }
     
-    
-    
+    public String comprobarDiaReserva() {
+        if (fecha.isEqual(LocalDate.now())) {
+            return "La fecha es hoy";
+        } else if (fecha.isAfter(LocalDate.now().plusDays(1))) {
+            return "La fecha es mañana";
+        } else {
+            return "La reserva es otro dia";
+        }
+    }
 }
+

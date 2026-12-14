@@ -2,9 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package sportgest;
+package sportgest.aplicacion;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.Month;
+import sportgest.modelo.Instalacion;
+import sportgest.modelo.reserva;
+import sportgest.modelo.reservaSocio;
+import sportgest.utilidades.utilidadesFecha;
 /**
  *
  * @author usumaniana
@@ -91,6 +96,31 @@ public class SportGest {
         System.out.println(reserva1.calcularDiasReserva(LocalDate.of(2026, 12, 13)) + " dias que quedan");
         
         System.out.println(reserva1.getDuracionMinutos() + " minutos dura la reserva");
+        
+        System.out.println("== RESERVA SOCIO ==");
+        
+        reservaSocio reservaSocio1 = new reservaSocio(
+                1,
+                "R002",
+                "Marcos",
+                pista2,
+                LocalDate.of(2026,12,13),
+                LocalTime.of(11, 0),
+                2
+        );
+        
+        System.out.println(reservaSocio1.generarDescipcion());
+        
+        System.out.println("=== COMPROBAR CLASE UTILIDADES FECHA ===");
+        if (!utilidadesFecha.fechaPosterior(LocalDate.of(2026, 12, 13))) {
+            System.out.println("La fecha no ha pasado");
+        } else {
+            System.out.println("La fecha si ha pasado ");
+        }
+        System.out.println(utilidadesFecha.calcularDiasFecha(LocalDate.of(2026, 12, 12)) + " dias hasta " + LocalDate.now());
+        
+        System.out.println("== Fecha con formato ==");
+        System.out.println(utilidadesFecha.getFechaFormato(LocalDate.of(2026, 12, 14)));
     }
     
 }
