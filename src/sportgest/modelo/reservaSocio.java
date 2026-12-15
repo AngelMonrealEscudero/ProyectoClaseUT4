@@ -15,6 +15,7 @@ public class reservaSocio extends reserva {
     private int numeroSocio;
 
     public reservaSocio(int numeroSocio, String codigo, String nombreCliente, Instalacion Instalacion, LocalDate fecha, LocalTime horaInicio, int duracion) {
+        // con el super usaremos el constructor de reserva de la clase reserva y crearemos una reserva de socio.
         super(codigo, nombreCliente, Instalacion, fecha, horaInicio, duracion);
         this.numeroSocio = numeroSocio;
     }

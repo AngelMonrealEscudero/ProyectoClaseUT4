@@ -73,13 +73,23 @@ public class Instalacion {
             this.precioHora = nuevoPrecio;
         }
     }
+    /* 
+       Un metodo Setter para poner el tipo de la instalacion
+    */
     public void setTipo(String tipo){
         this.tipo = tipo;
     }
+    /* 
+       Un metodo Setter para poner la disponibilidad de la instalacion
+    */
     public void setDisponible(boolean disponible){
         this.disponible = disponible;
     }
-
+    /* 
+        Un constructor para poder crear una instalacion metiendole los datos
+        Los otros constructores son iguales solo que con mas o menos datos
+        O datos de otra instalacion ya creada
+    */
     public Instalacion(String nombre, String tipo, double precioHora) {
         this.nombre = nombre;
         this.tipo = tipo;
